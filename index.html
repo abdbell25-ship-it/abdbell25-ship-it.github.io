@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Abdulmuid Bello data portfolio</title>
+<meta name="claude:search" content="Personal portfolio website of a junior data analyst in Abuja, Nigeria with an electrical engineering background. A dark page with a rotating 3D three-phase wave in the opening section, then project case studies, skills and contact links. Also known as a data analyst portfolio or developer portfolio site.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Plan: dark bench-top look. Three conductor colours (red, yellow, blue) from three-phase power carry the accent. Hero is split: text left, 3D wave right. */
+:root{
+  --ink:#0a0e14; --panel:#111823; --line:#223044; --text:#e6ebf2; --mute:#8fa0b5;
+  --l1:#ff5a4f; --l2:#ffd23f; --l3:#4aa3ff;
+  --display:"Big Shoulders Display","Arial Narrow",Impact,sans-serif;
+  --body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--ink);color:var(--text);font-family:var(--body);font-size:17px;line-height:1.6;
+  background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
+  background-size:48px 48px;background-position:-1px -1px}
+body::before{content:"";position:fixed;inset:0;background:radial-gradient(ellipse at 70% 10%,transparent 0%,var(--ink) 75%);pointer-events:none;z-index:0}
+main,header,footer{position:relative;z-index:1}
+a{color:inherit}
+h1,h2,h3{text-wrap:balance;margin:0}
+:focus-visible{outline:2px solid var(--l2);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.mono{font-family:var(--mono)}
+
+/* nav */
+.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 0;flex-wrap:wrap}
+.nav .name{font-family:var(--mono);font-size:14px;letter-spacing:.04em;text-decoration:none}
+.nav ul{display:flex;gap:22px;list-style:none;margin:0;padding:0;flex-wrap:wrap}
+.nav a.l{font-family:var(--mono);font-size:13px;color:var(--mute);text-decoration:none}
+.nav a.l:hover{color:var(--l2)}
+.phases{display:inline-flex;gap:3px;margin-right:10px;vertical-align:middle}
+.phases i{display:block;width:6px;height:14px;border-radius:1px}
+
+/* hero */
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:24px;align-items:center;padding:34px 0 28px}
+.eyebrow{font-family:var(--mono);font-size:13px;color:var(--l2);letter-spacing:.08em;text-transform:uppercase;margin:0 0 14px}
+.hero h1{font-family:var(--display);font-weight:800;font-size:clamp(52px,9vw,104px);line-height:.92;text-transform:uppercase;letter-spacing:.005em}
+.hero h1 span{color:var(--l2)}
+.lede{max-width:52ch;color:var(--text);font-size:19px;margin:22px 0 10px}
+.meta{font-family:var(--mono);font-size:13px;color:var(--mute);margin:0 0 26px}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{font-family:var(--mono);font-size:14px;text-decoration:none;padding:12px 18px;border:1px solid var(--line);border-radius:3px;background:var(--panel);transition:border-color .2s,transform .2s}
+.btn:hover{border-color:var(--l2);transform:translateY(-2px)}
+.btn.main{background:var(--l2);color:#15110a;border-color:var(--l2);font-weight:500}
+.stage{position:relative;height:460px;min-width:0}
+.stage canvas{display:block;width:100%!important;height:100%!important}
+.stage.nogl{background:linear-gradient(90deg,transparent 0 20%,var(--l1) 20% 21%,transparent 21% 40%,var(--l2) 40% 41%,transparent 41% 60%,var(--l3) 60% 61%,transparent 61%);opacity:.35;border-radius:4px}
+.stage .cap{position:absolute;left:0;bottom:0;font-family:var(--mono);font-size:12px;color:var(--mute);margin:0}
+
+/* sections */
+section{padding:64px 0 8px}
+.sec-h{display:flex;align-items:baseline;gap:14px;margin-bottom:26px;border-bottom:1px solid var(--line);padding-bottom:12px}
+.sec-h h2{font-family:var(--display);font-weight:700;font-size:clamp(34px,5vw,52px);text-transform:uppercase;line-height:1}
+.sec-h span{font-family:var(--mono);font-size:12px;color:var(--mute)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:26px}
+.card h3{font-family:var(--display);font-weight:700;font-size:30px;text-transform:uppercase;line-height:1.05;margin-bottom:6px}
+.tag{font-family:var(--mono);font-size:12px;color:var(--mute);margin:0 0 14px}
+.card p{margin:0 0 14px;max-width:68ch}
+.card a.go{font-family:var(--mono);font-size:13px;color:var(--l2)}
+.feature{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-bottom:20px}
+.feature > *{min-width:0}
+.stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin:18px 0}
+.stats div{background:var(--ink);padding:12px 10px}
+.stats b{display:block;font-family:var(--display);font-size:28px;font-weight:700;line-height:1;font-variant-numeric:tabular-nums}
+.stats small{font-family:var(--mono);font-size:11px;color:var(--mute)}
+.fig{background:var(--ink);border:1px solid var(--line);border-radius:3px;padding:16px;margin:0 0 14px}
+.fig h4{font-family:var(--mono);font-size:12px;font-weight:500;color:var(--mute);margin:0 0 10px;letter-spacing:.04em}
+.fig svg{display:block;width:100%;height:auto}
+.fig svg text{font-family:var(--mono);font-size:11px;fill:var(--mute)}
+.bars{display:grid;gap:10px}
+.bar{display:grid;grid-template-columns:150px 1fr 54px;gap:10px;align-items:center;font-family:var(--mono);font-size:12px;color:var(--mute)}
+.bar i{display:block;height:14px;border-radius:2px}
+.bar b{color:var(--text);font-weight:500;text-align:right;font-variant-numeric:tabular-nums}
+.note{font-family:var(--mono);font-size:12px;color:var(--mute);margin:0}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.grid .card h3{font-size:26px}
+
+/* method + skills */
+.rules{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;list-style:none;margin:0;padding:0}
+.rules li{border-top:3px solid var(--l2);background:var(--panel);padding:16px}
+.rules li:nth-child(2){border-color:var(--l3)}
+.rules li:nth-child(3){border-color:var(--l1)}
+.rules b{display:block;font-family:var(--mono);font-size:13px;margin-bottom:6px}
+.rules span{color:var(--mute);font-size:15px}
+.skills{width:100%;border-collapse:collapse}
+.skills td{padding:12px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+.skills td:first-child{font-family:var(--mono);font-size:14px;width:30%;white-space:nowrap}
+.skills td:last-child{color:var(--mute);font-size:15px}
+.lvl{display:inline-block;font-family:var(--mono);font-size:11px;padding:2px 8px;border-radius:20px;border:1px solid var(--line);margin-right:8px;color:var(--text)}
+.lvl.use{border-color:var(--l2)} .lvl.prac{border-color:var(--l3)} .lvl.learn{border-color:var(--l1)}
+.tl{display:grid;gap:0}
+.tl div{display:grid;grid-template-columns:120px 1fr;gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}
+.tl time{font-family:var(--mono);font-size:13px;color:var(--l2)}
+.tl p{margin:0}.tl small{display:block;color:var(--mute);font-size:15px}
+.contact{text-align:left}
+.contact .big{font-family:var(--display);font-weight:800;font-size:clamp(40px,7vw,80px);line-height:.95;text-transform:uppercase;margin:0 0 18px}
+footer{padding:40px 0;color:var(--mute);font-family:var(--mono);font-size:12px}
+
+@media (max-width:860px){
+  .hero{grid-template-columns:1fr}
+  .stage{height:320px}
+  .feature{grid-template-columns:1fr}
+  .rules{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .grid{grid-template-columns:1fr}
+}
+@media (max-width:520px){
+  body{font-size:16px}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .rules{grid-template-columns:1fr}
+  .tl div{grid-template-columns:1fr;gap:2px}
+  .bar{grid-template-columns:1fr 54px}
+  .bar i{grid-column:1 / -1;order:3}
+  .skills td:first-child{white-space:normal}
+}
+</style>
+</head>
+<body>
+
+<header class="wrap">
+  <nav class="nav" aria-label="Main">
+    <a class="name" href="#top"><span class="phases" aria-hidden="true"><i style="background:var(--l1)"></i><i style="background:var(--l2)"></i><i style="background:var(--l3)"></i></span>ABDULMUID BELLO</a>
+    <ul>
+      <li><a class="l" href="#projects">Projects</a></li>
+      <li><a class="l" href="#method">Method</a></li>
+      <li><a class="l" href="#skills">Skills</a></li>
+      <li><a class="l" href="#background">Background</a></li>
+      <li><a class="l" href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+<div class="wrap" id="top">
+  <div class="hero">
+    <div>
+      <p class="eyebrow">Junior data analyst · Abuja, Nigeria</p>
+      <h1>Electrical engineer.<br><span>Data analyst.</span></h1>
+      <p class="lede">Power engineering trained me to check a measurement before believing it. I apply the same habit to data, with SQL, Python and dashboards.</p>
+      <p class="meta">Open to remote and Abuja roles · Junior data analyst · Research analyst · Python and data intern</p>
+      <div class="btns">
+        <a class="btn main" href="#projects">See projects</a>
+        <a class="btn" href="https://github.com/abdbell25-ship-it" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn" href="#contact">Contact</a>
+      </div>
+    </div>
+    <div class="stage" id="stage" role="img" aria-label="Three rotating sine waves, shifted 120 degrees apart, drawn as helices in red, yellow and blue">
+      <p class="cap">Three-phase supply, 120° apart. My first dataset.</p>
+    </div>
+  </div>
+</div>
+
+<section id="projects" class="wrap">
+  <div class="sec-h"><h2>Projects</h2><span>real work, with the numbers</span></div>
+
+  <article class="card feature">
+    <div>
+      <p class="tag">QUANT RESEARCH · PYTHON · STATISTICS</p>
+      <h3>XAU Quant Lab</h3>
+      <p>I audited a rule-based gold (XAUUSD) strategy, TTFM v1, over 195 trades. The average trade made +0.065R, but the 95% confidence interval runs from −0.13R to +0.27R. Zero sits inside it, so the data does not show an edge.</p>
+      <p>An independent re-implementation reproduced all 195 trades. I closed the strategy as no edge demonstrated after tested costs, then moved to a pre-registered follow-up study instead of tuning the rules until they looked good.</p>
+      <div class="stats">
+        <div><b>195</b><small>trades</small></div>
+        <div><b>37.9%</b><small>win rate</small></div>
+        <div><b>+0.065R</b><small>avg per trade</small></div>
+        <div><b>1.10</b><small>profit factor</small></div>
+        <div><b>13R</b><small>max drawdown</small></div>
+      </div>
+      <p class="note">Data from a demo MT5 terminal. Broker commission was not verified, so results carry a gross label.</p>
+      <p style="margin-top:14px"><a class="go" href="https://github.com/abdbell25-ship-it/quant-research-log" target="_blank" rel="noopener">Read the research log on GitHub →</a></p>
+    </div>
+    <div>
+      <figure class="fig" style="margin:0 0 14px">
+        <h4>AVERAGE R PER TRADE WITH 95% CONFIDENCE INTERVAL</h4>
+        <svg viewBox="0 0 640 130" role="img" aria-label="Average result 0.065 R with a 95 percent interval from minus 0.13 to plus 0.27, crossing zero">
+          <line x1="40" y1="84" x2="600" y2="84" stroke="#223044"/>
+          <g stroke="#223044"><line x1="40" y1="80" x2="40" y2="88"/><line x1="152" y1="80" x2="152" y2="88"/><line x1="264" y1="80" x2="264" y2="88"/><line x1="376" y1="80" x2="376" y2="88"/><line x1="488" y1="80" x2="488" y2="88"/><line x1="600" y1="80" x2="600" y2="88"/></g>
+          <g text-anchor="middle"><text x="40" y="106">−0.2</text><text x="152" y="106">−0.1</text><text x="264" y="106">0</text><text x="376" y="106">0.1</text><text x="488" y="106">0.2</text><text x="600" y="106">0.3 R</text></g>
+          <line x1="264" y1="22" x2="264" y2="84" stroke="#ffd23f" stroke-dasharray="4 4"/>
+          <text x="270" y="30" style="fill:#ffd23f">no edge</text>
+          <line x1="118" y1="56" x2="566" y2="56" stroke="#4aa3ff" stroke-width="3"/>
+          <line x1="118" y1="48" x2="118" y2="64" stroke="#4aa3ff" stroke-width="3"/>
+          <line x1="566" y1="48" x2="566" y2="64" stroke="#4aa3ff" stroke-width="3"/>
+          <circle cx="337" cy="56" r="6" fill="#e6ebf2"/>
+          <text x="118" y="42" text-anchor="middle">−0.13</text>
+          <text x="566" y="42" text-anchor="middle">+0.27</text>
+          <text x="337" y="74" text-anchor="middle" style="fill:#e6ebf2">+0.065</text>
+        </svg>
+      </figure>
+      <figure class="fig" style="margin:0">
+        <h4>DAILY BIAS HIT RATE VS A SIMPLE BASELINE</h4>
+        <div class="bars">
+          <div class="bar"><span>Strategy bias</span><i style="width:81.3%;background:var(--l1)"></i><b>48.8%</b></div>
+          <div class="bar"><span>Always long</span><i style="width:88.7%;background:var(--l3)"></i><b>53.2%</b></div>
+        </div>
+        <p class="note" style="margin-top:10px">The strategy's daily bias did worse than guessing "up" every day. Bars drawn on a 0 to 60% scale.</p>
+      </figure>
+    </div>
+  </article>
+
+  <article class="card feature">
+    <div>
+      <p class="tag">DATA QUALITY · INVENTORY · BUSY 21</p>
+      <h3>Stock reconciliation for a phone shop</h3>
+      <p>I kept the stock records in BUSY 21: purchase vouchers for deliveries, sales entered from receipts, and a physical count every week. When the system and the shelf disagreed, I reconciled brand by brand.</p>
+      <p>The gaps traced to variant mix-ups, for example a 4/64GB phone booked as 3/64GB. I corrected them with stock journal entries until the system matched the physical count, then prepared a report for the owner that listed my own errors too.</p>
+    </div>
+    <div>
+      <div class="stats" style="grid-template-columns:repeat(2,minmax(0,1fr));margin-top:0">
+        <div><b>519</b><small>bills in the September sales list</small></div>
+        <div><b>700</b><small>units sold that month</small></div>
+      </div>
+      <p class="note">Employer details left out on purpose. Weekly counts, brand by brand reconciliation and journal fixes were my own work.</p>
+    </div>
+  </article>
+
+  <div class="grid">
+    <article class="card">
+      <p class="tag">DASHBOARD</p>
+      <h3>Zeth Games sales dashboard</h3>
+      <p>A sales dashboard for a gaming community I managed on Discord.</p>
+      <a class="go" href="https://github.com/abdbell25-ship-it/Codex" target="_blank" rel="noopener">Code on GitHub →</a>
+    </article>
+    <article class="card">
+      <p class="tag">DATA COLLECTION</p>
+      <h3>Nigerian fuel price tracker</h3>
+      <p>Tracks fuel prices in Nigeria over time so changes are easy to see.</p>
+      <a class="go" href="https://github.com/abdbell25-ship-it/Codex" target="_blank" rel="noopener">Code on GitHub →</a>
+    </article>
+    <article class="card">
+      <p class="tag">DATA CLEANING</p>
+      <h3>MTN SIM data cleaner</h3>
+      <p>Turns raw SIM registration records into one consistent, usable table.</p>
+      <a class="go" href="https://github.com/abdbell25-ship-it/Codex" target="_blank" rel="noopener">Code on GitHub →</a>
+    </article>
+    <article class="card">
+      <p class="tag">AI AGENT · GOOGLE ADK 2.0</p>
+      <h3>Expense approval agent</h3>
+      <p>An agent that processes expense requests and pauses for a person to approve before it continues.</p>
+      <a class="go" href="https://github.com/abdbell25-ship-it/Codex" target="_blank" rel="noopener">Code on GitHub →</a>
+    </article>
+  </div>
+</section>
+
+<section id="method" class="wrap">
+  <div class="sec-h"><h2>How I check my work</h2><span>habits from engineering</span></div>
+  <ul class="rules">
+    <li><b>Freeze the raw data</b><span>Source files stay untouched. Each one is pinned with a SHA-256 hash so I can prove nothing changed.</span></li>
+    <li><b>Write the question first</b><span>Hypotheses are registered before testing. No tuning until the result looks good.</span></li>
+    <li><b>No peeking at the future</b><span>Every test is checked for lookahead bias, and every experiment goes in a numbered ledger, including the failures.</span></li>
+    <li><b>Label what is unverified</b><span>If a cost or a broker detail is unconfirmed, the result says so. A second implementation has to match mine.</span></li>
+  </ul>
+</section>
+
+<section id="skills" class="wrap">
+  <div class="sec-h"><h2>Skills</h2><span>stated at the level I actually work</span></div>
+  <table class="skills">
+    <tbody>
+      <tr><td>Python</td><td><span class="lvl use">Using</span>Scripts, data cleaning, statistics for research projects. Studying the language from the ground up in parallel.</td></tr>
+      <tr><td>Statistics</td><td><span class="lvl use">Using</span>Expectancy, bootstrap confidence intervals, drawdown, profit factor, bias checks.</td></tr>
+      <tr><td>SQL</td><td><span class="lvl prac">Practising</span>SELECT, WHERE, GROUP BY, INNER and LEFT JOINs. Moving on to subqueries, CTEs and window functions.</td></tr>
+      <tr><td>Git and GitHub</td><td><span class="lvl use">Using</span>Public research log, profile README, version-controlled projects.</td></tr>
+      <tr><td>Cloud and agents</td><td><span class="lvl prac">Practising</span>Deployed a web app to Google Cloud Run. Built an agent with Google ADK.</td></tr>
+      <tr><td>Power BI</td><td><span class="lvl learn">Learning</span>Working toward the PL-300 certification.</td></tr>
+      <tr><td>Stock and accounting records</td><td><span class="lvl use">Using</span>BUSY 21 vouchers, journals and stock reports.</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section id="background" class="wrap">
+  <div class="sec-h"><h2>Background</h2><span>engineering first</span></div>
+  <div class="tl">
+    <div><time>2024</time><p>HND, Electrical and Electronics Engineering (Power)<small>Federal Polytechnic Nasarawa. NYSC service completed 2024/2025.</small></p></div>
+    <div><time>2019</time><p>ND, Electrical and Electronics Engineering<small>Federal Polytechnic Bauchi.</small></p></div>
+    <div><time>2018</time><p>Technician intern<small>AEDC, Dutse Alhaji branch, Abuja.</small></p></div>
+    <div><time>Community</time><p>Discord community management, Zeth Games<small>Led moderators, tickets, events and staff performance. The project has since ended.</small></p></div>
+  </div>
+</section>
+
+<section id="contact" class="wrap contact">
+  <div class="sec-h"><h2>Contact</h2><span>reply within a day</span></div>
+  <p class="big">Have a data task?<br>Send it over.</p>
+  <div class="btns">
+    <a class="btn main" href="mailto:abdbell25@gmail.com">abdbell25@gmail.com</a>
+    <a class="btn" href="https://www.linkedin.com/in/abdmuid-bello-05b07721a" target="_blank" rel="noopener">LinkedIn</a>
+    <a class="btn" href="https://github.com/abdbell25-ship-it" target="_blank" rel="noopener">GitHub</a>
+  </div>
+</section>
+</main>
+
+<footer class="wrap">Abdulmuid Bello · Abuja, Nigeria</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(function(){
+  var host=document.getElementById('stage');
+  if(!host) return;
+  if(!window.THREE){host.classList.add('nogl');return;}
+  var renderer;
+  try{renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});}
+  catch(e){host.classList.add('nogl');return;}
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
+  host.insertBefore(renderer.domElement,host.firstChild);
+
+  var scene=new THREE.Scene();
+  var cam=new THREE.PerspectiveCamera(38,1,0.1,100);
+  cam.position.set(0,0,12.5);
+  var group=new THREE.Group();
+  group.rotation.z=-0.28;
+  scene.add(group);
+
+  var cols=[0xff5a4f,0xffd23f,0x4aa3ff];
+  var HALF=7, A=1.55, TURNS=3.1;
+  function rnd(a,b){return a+Math.random()*(b-a);}
+
+  cols.forEach(function(c,k){
+    var pts=[], N=260, i, t, x, a;
+    for(i=0;i<=N;i++){
+      t=i/N; x=(t-0.5)*HALF*2; a=t*TURNS*Math.PI*2+k*2*Math.PI/3;
+      pts.push(new THREE.Vector3(x,Math.cos(a)*A,Math.sin(a)*A));
+    }
+    var curve=new THREE.CatmullRomCurve3(pts);
+    group.add(new THREE.Mesh(new THREE.TubeGeometry(curve,420,0.032,6,false),new THREE.MeshBasicMaterial({color:c})));
+
+    var arr=[], m=170, p;
+    for(i=0;i<m;i++){
+      p=curve.getPoint(Math.random());
+      arr.push(p.x+rnd(-0.12,0.12),p.y+rnd(-0.32,0.32),p.z+rnd(-0.32,0.32));
+    }
+    var g=new THREE.BufferGeometry();
+    g.setAttribute('position',new THREE.Float32BufferAttribute(arr,3));
+    group.add(new THREE.Points(g,new THREE.PointsMaterial({color:c,size:0.075,transparent:true,opacity:0.85})));
+  });
+
+  var axis=new THREE.Line(
+    new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(-HALF-0.6,0,0),new THREE.Vector3(HALF+0.6,0,0)]),
+    new THREE.LineBasicMaterial({color:0x8fa0b5,transparent:true,opacity:0.35}));
+  group.add(axis);
+
+  var mx=0,my=0;
+  window.addEventListener('pointermove',function(e){
+    mx=(e.clientX/window.innerWidth-0.5);
+    my=(e.clientY/window.innerHeight-0.5);
+  },{passive:true});
+
+  function resize(){
+    var w=host.clientWidth||600, h=host.clientHeight||400;
+    renderer.setSize(w,h,false);
+    cam.aspect=w/h;
+    cam.position.z=w<520?15.5:12.5;
+    cam.updateProjectionMatrix();
+  }
+  resize();
+  if(window.ResizeObserver){new ResizeObserver(resize).observe(host);}
+  else{window.addEventListener('resize',resize);}
+
+  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var visible=true, last=performance.now();
+  group.rotation.x=0.6;
+
+  function draw(){renderer.render(scene,cam);}
+  function loop(now){
+    requestAnimationFrame(loop);
+    if(!visible) return;
+    var dt=Math.min((now-last)/1000,0.1); last=now;
+    group.rotation.x+=dt*0.45;
+    group.rotation.y+=((mx*0.7)-group.rotation.y)*0.05;
+    group.position.y+=((-my*0.6)-group.position.y)*0.05;
+    draw();
+  }
+  if(reduce){draw();}
+  else{
+    if(window.IntersectionObserver){
+      new IntersectionObserver(function(en){visible=en[0].isIntersecting;}).observe(host);
+    }
+    requestAnimationFrame(loop);
+  }
+})();
+</script>
+</body>
+</html>
